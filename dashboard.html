@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YoBit Global | Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --main-blue: #0052FF; --bg: #000; --card: #111; --text: #fff; --gray: #888; }
+        body { background: var(--bg); color: var(--text); font-family: sans-serif; margin: 0; padding-bottom: 80px; }
+        .container { max-width: 420px; margin: 0 auto; padding: 20px; }
+        
+        /* الهيدر */
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        
+        /* البطاقة العلوية الفخمة */
+        .balance-card { 
+            background: linear-gradient(135deg, #0052FF, #001A4D); 
+            padding: 25px; border-radius: 20px; margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,82,255,0.2);
+        }
+        
+        /* الملاحظة التوعوية */
+        .status-alert {
+            background: rgba(0, 82, 255, 0.1);
+            border-right: 4px solid var(--main-blue);
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* شبكة الأزرار مع تفعيل الضغط */
+        .action-grid { 
+            display: grid; grid-template-columns: repeat(4, 1fr); 
+            gap: 15px; margin-bottom: 30px; text-align: center;
+        }
+        .action-item { cursor: pointer; transition: 0.2s; }
+        .action-item:active { transform: scale(0.95); opacity: 0.8; }
+        .icon-box { 
+            background: var(--card); width: 55px; height: 55px; 
+            border-radius: 15px; display: flex; align-items: center; 
+            justify-content: center; margin: 0 auto 8px; border: 1px solid #222;
+            color: var(--main-blue); font-size: 20px;
+        }
+        .action-item span { font-size: 11px; color: var(--gray); }
+
+        /* الأسواق المباشرة */
+        .market-list {
+            background: var(--card); border-radius: 20px; padding: 15px; border: 1px solid #222;
+        }
+        .market-item {
+            display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #222;
+        }
+        .coin-tag { font-weight: bold; font-size: 14px; }
+        .price-up { color: #00ff88; font-weight: bold; }
+
+        /* شريط التنقل */
+        nav { 
+            position: fixed; bottom: 0; left: 0; right: 0; 
+            background: rgba(10,10,10,0.9); backdrop-filter: blur(10px);
+            display: flex; justify-content: space-around; padding: 15px; border-top: 1px solid #222;
+        }
+        .nav-link { color: var(--gray); text-decoration: none; font-size: 10px; text-align: center; }
+        .nav-link.active { color: var(--main-blue); }
+        .nav-link i { display: block; font-size: 20px; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <span style="font-weight: 800; font-size: 22px;">YoBit</span>
+            <div style="background:var(--main-blue); padding:5px 12px; border-radius:10px; font-size:12px;">VIP0</div>
+        </header>
+
+        <div class="balance-card">
+            <p style="font-size: 13px; opacity: 0.8; margin: 0;">إجمالي الأصول (USDT)</p>
+            <h1 style="font-size: 38px; margin: 10px 0;">28.00</h1>
+            <p style="font-size: 12px; opacity: 0.6;">≈ $28.00 USD</p>
+        </div>
+
+        <div class="status-alert">
+            <i class="fas fa-check-circle"></i> <b>اكتمال المهام: 13/13</b>
+            <p style="margin: 5px 0 0; color: #ccc;">حالة السحب: <span style="color:#ffcc00;">معلق</span>. يرجى إتمام "إيداع التفعيل" الأول لفتح ميزات السحب الفوري.</p>
+        </div>
+
+        <div class="action-grid">
+            <div class="action-item" onclick="window.location.href='recharge_details.html'">
+                <div class="icon-box"><i class="fas fa-wallet"></i></div>
+                <span>إيداع</span>
+            </div>
+            <div class="action-item" onclick="window.location.href='withdraw.html'">
+                <div class="icon-box"><i class="fas fa-arrow-up-right-from-square"></i></div>
+                <span>سحب</span>
+            </div>
+            <div class="action-item">
+                <div class="icon-box"><i class="fas fa-users"></i></div>
+                <span>فريق</span>
+            </div>
+            <div class="action-item" onclick="window.location.href='records.html'">
+                <div class="icon-box"><i class="fas fa-file-contract"></i></div>
+                <span>سجل</span>
+            </div>
+        </div>
+
+        <div class="market-list">
+            <h3 style="font-size: 14px; margin: 0 0 15px 0; color: var(--gray);">الأسواق الرائجة</h3>
+            <div class="market-item"><span>BTC / USDT</span><span class="price-up">$64,432.50</span></div>
+            <div class="market-item"><span>ETH / USDT</span><span class="price-up">$3,450.12</span></div>
+            <div class="market-item" style="border:none;"><span>BNB / USDT</span><span class="price-up">$582.40</span></div>
+        </div>
+    </div>
+
+    <nav>
+        <a href="dashboard.html" class="nav-link active"><i class="fas fa-home"></i>الرئيسية</a>
+        <a href="quantify.html" class="nav-link"><i class="fas fa-chart-line"></i>التداول</a>
+        <a href="invest.html" class="nav-link"><i class="fas fa-coins"></i>استثمار</a>
+        <a href="profile.html" class="nav-link"><i class="fas fa-user-circle"></i>أنا</a>
+    </nav>
+</body>
+</html>

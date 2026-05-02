@@ -1,0 +1,3 @@
+2026-04-15 23:16:44.537 [info] Extension host with pid 1440 started
+2026-04-15 23:36:58.905 [info] Extension host terminating: received terminate message from renderer
+2026-04-15 23:36:58.908 [info] Extension host with pid 1440 exiting with code 0

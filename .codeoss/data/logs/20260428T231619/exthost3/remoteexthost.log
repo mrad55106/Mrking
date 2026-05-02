@@ -1,0 +1,3 @@
+2026-04-29 02:02:01.480 [info] Extension host with pid 3700 started
+2026-04-29 02:02:14.752 [info] Extension host terminating: received terminate message from renderer
+2026-04-29 02:02:14.755 [info] Extension host with pid 3700 exiting with code 0

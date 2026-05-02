@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YoBit - تحديد الكمية</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body style="padding-bottom: 70px;">
+    <div class="container">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+             <div style="display: flex; align-items: center; gap: 8px;">
+                <div style="background: #00aaff; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px;">YB</div>
+                <span style="font-weight: bold;">YoBit</span>
+            </div>
+            <div style="display: flex; gap: 15px; color: #888;">
+                <i class="fas fa-download"></i>
+                <i class="fas fa-globe"></i>
+                <i class="fas fa-bell" style="color: #448aff;"></i>
+            </div>
+        </header>
+
+        <div class="card" style="background: linear-gradient(135deg, #2c3e50, #000); border: 1px solid #f1c40f; position: relative; overflow: hidden;">
+            <div style="display: flex; justify-content: space-between;">
+                <div>
+                    <h3 style="margin: 0;"><i class="fas fa-gem" style="color: #f1c40f;"></i> VIP0</h3>
+                    <p style="font-size: 12px; color: #888; margin-top: 10px;">العائد الحالي</p>
+                    <h2 style="color: #fff; margin: 5px 0;">0.000% ~ 0.000%</h2>
+                </div>
+                <img src="https://cdn-icons-png.flaticon.com/512/6941/6941697.png" style="width: 80px; opacity: 0.8;">
+            </div>
+        </div>
+
+        <button class="btn-primary" style="background: #7d5fff; border-radius: 25px; margin-top: 20px;">ابدأ بالتحديد الكمي</button>
+        
+        <div style="text-align: center; margin-top: 15px; font-size: 12px; color: #888;">
+            <p>أوقات القياس المتبقية اليوم</p>
+            <p style="color: #fff;">11:29:00 <span style="color: #888;">تحديد وقت إعادة الضبط</span></p>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px; opacity: 0.5;">
+            <i class="fas fa-box-open" style="font-size: 50px; display: block; margin-bottom: 10px;"></i>
+            <p>فارغ</p>
+        </div>
+    </div>
+
+    <nav style="position: fixed; bottom: 0; left: 0; right: 0; background: #0d0d0d; border-top: 1px solid #333; display: flex; justify-content: space-around; padding: 10px 0;">
+        <div style="text-align: center; color: #888; font-size: 10px;" onclick="window.location.href='dashboard.html'">
+            <i class="fas fa-home" style="display: block; font-size: 18px;"></i> بيت
+        </div>
+        <div style="text-align: center; color: #7d5fff; font-size: 10px;">
+            <i class="fas fa-chart-pie" style="display: block; font-size: 18px;"></i> تحديد الكمية
+        </div>
+        <div style="text-align: center; transform: translateY(-15px);">
+            <div style="background: linear-gradient(135deg, #7d5fff, #448aff); width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                <i class="fas fa-bolt"></i>
+            </div>
+        </div>
+        <div style="text-align: center; color: #888; font-size: 10px;">
+            <i class="fas fa-file-alt" style="display: block; font-size: 18px;"></i> ورق ابيض
+        </div>
+        <div style="text-align: center; color: #888; font-size: 10px;" onclick="window.location.href='profile.html'">
+            <i class="fas fa-user" style="display: block; font-size: 18px;"></i> أنا
+        </div>
+    </nav>
+</body>
+</html>

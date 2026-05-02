@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YoBit | التحديد الكمي الذكي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --accent-blue: #0052FF;
+            --bg-dark: #000000;
+            --card-bg: #111111;
+            --text-main: #ffffff;
+            --text-gray: #888888;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding-bottom: 90px;
+        }
+
+        .container { padding: 20px; max-width: 450px; margin: auto; }
+
+        /* كرت الـ VIP المحدث (مثل الصورة 1000065614.png) */
+        .vip-status-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            border: 1px solid #c08d13; /* لون ذهبي للـ VIP */
+            border-radius: 20px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .vip-header { display: flex; justify-content: space-between; align-items: center; }
+        .vip-title { color: #f1c40f; font-weight: 700; font-size: 20px; display: flex; align-items: center; gap: 8px; }
+        .yield-rate { text-align: center; margin-top: 20px; font-size: 28px; font-weight: 800; color: white; }
+
+        /* زر المهمة مع إشعار العلامة الحمراء */
+        .task-section { position: relative; margin-top: 30px; }
+        
+        .btn-task {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(90deg, #0052FF, #00A2FF);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 82, 255, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* العلامة الحمراء (الإشعار) */
+        .red-dot {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 12px;
+            height: 12px;
+            background-color: #ff3333;
+            border-radius: 50%;
+            border: 2px solid var(--bg-dark);
+            display: block; /* تظهر عندما تكون المهمة غير مكتملة */
+        }
+
+        /* نافذة المهمة المنبثقة (Modal) */
+        #taskModal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            width: 80%;
+            max-width: 320px;
+        }
+
+        .modal-box i { font-size: 40px; color: var(--accent-blue); margin-bottom: 15px; }
+
+        /* شريط التنقل السفلي الموحد */
+        nav {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: rgba(10,10,10,0.95); backdrop-filter: blur(10px);
+            display: flex; justify-content: space-around; padding: 12px;
+            border-top: 1px solid #222; max-width: 450px; margin: auto;
+        }
+
+        .nav-item { color: var(--text-gray); text-decoration: none; font-size: 10px; text-align: center; }
+        .nav-item.active { color: var(--accent-blue); }
+        .nav-item i { display: block; font-size: 20px; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="vip-status-card">
+            <div class="vip-header">
+                <div class="vip-title"><i class="fas fa-crown"></i> VIP0</div>
+                <div style="color: var(--text-gray); font-size: 12px;">العائد الحالي</div>
+            </div>
+            <div class="yield-rate">0.000% ~ 0.000%</div>
+        </div>
+
+        <div style="text-align: center; margin: 20px 0;">
+            <p style="color: var(--text-gray); font-size: 13px;">أوقات القياس المتبقية اليوم: <span id="tasksLeft">1</span></p>
+        </div>
+
+        <div class="task-section">
+            <span id="notificationDot" class="red-dot"></span>
+            <button class="btn-task" onclick="runTask()">
+                <i class="fas fa-bolt"></i> ابدأ بالتحديد الكمي اليومي
+            </button>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px; opacity: 0.5;">
+            <i class="fas fa-folder-open" style="font-size: 60px; color: #333;"></i>
+            <p style="color: var(--text-gray); font-size: 14px; margin-top: 10px;">لا توجد بيانات حالياً</p>
+        </div>
+    </div>
+
+    <div id="taskModal">
+        <div class="modal-box">
+            <i id="statusIcon" class="fas fa-spinner fa-spin"></i>
+            <p id="modalMsg" style="font-weight: 600;">جاري معالجة البيانات...</p>
+            <button id="okBtn" class="btn-task" style="display:none; margin-top:15px; padding:10px;" onclick="closeTask()">موافق</button>
+        </div>
+    </div>
+
+    <nav>
+        <a href="dashboard.html" class="nav-item"><i class="fas fa-home"></i>بيت</a>
+        <a href="quantify.html" class="nav-item active"><i class="fas fa-chart-pie"></i>تحديد الكمية</a>
+        <a href="invest.html" class="nav-item"><i class="fas fa-bolt"></i>يستثمر</a>
+        <a href="profile.html" class="nav-item"><i class="fas fa-user"></i>أنا</a>
+    </nav>
+
+    <script>
+        function runTask() {
+            const modal = document.getElementById('taskModal');
+            const msg = document.getElementById('modalMsg');
+            const icon = document.getElementById('statusIcon');
+            const okBtn = document.getElementById('okBtn');
+
+            modal.style.display = 'flex';
+
+            // محاكاة تحميل المهمة لمدة ثانية
+            setTimeout(() => {
+                icon.className = "fas fa-info-circle";
+                icon.style.color = "#0052FF";
+                msg.innerText = "ليس هناك إعلان للمشاهدة حالياً. تم التحقق من نشاطك.";
+                okBtn.style.display = "block";
+            }, 1500);
+        }
+
+        function closeTask() {
+            document.getElementById('taskModal').style.display = 'none';
+            document.getElementById('notificationDot').style.display = 'none'; // إخفاء العلامة الحمراء
+            document.getElementById('tasksLeft').innerText = "0"; // تحديث عدد المهام
+            
+            // إضافة 2 دولار للرصيد (تخزين مؤقت في المتصفح)
+            let balance = parseFloat(localStorage.getItem('userBalance') || "0");
+            balance += 2.00;
+            localStorage.setItem('userBalance', balance.toFixed(2));
+            
+            alert("تم إضافة 2 USDT إلى رصيدك بنجاح!");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+2026-04-26 01:10:00.210 [info] Extension host with pid 2707 started
+2026-04-26 02:39:17.324 [info] Extension host terminating: received terminate message from renderer
+2026-04-26 02:39:17.327 [info] Extension host with pid 2707 exiting with code 0

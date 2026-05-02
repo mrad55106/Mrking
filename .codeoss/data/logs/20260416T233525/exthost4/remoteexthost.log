@@ -1,0 +1,3 @@
+2026-04-17 01:16:58.701 [info] Extension host with pid 3465 started
+2026-04-17 01:22:48.833 [info] Extension host terminating: renderer disconnected for too long (2)
+2026-04-17 01:22:48.835 [info] Extension host with pid 3465 exiting with code 0

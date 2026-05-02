@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تاريخ اليمن | لوحة التحكم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --gold: #D4AF37; --black: #000; }
+        body { background: var(--black); color: #fff; font-family: 'Amiri', serif; margin: 0; text-align: center; background-image: radial-gradient(circle at center, #111 0%, #000 100%); }
+        
+        /* التنسيقات الأساسية الموحدة */
+        .museum-header { padding: 60px 20px; border-bottom: 1px solid rgba(212, 175, 55, 0.1); }
+        .museum-header h1 { color: var(--gold); font-size: 50px; text-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+        #museum-timeline { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        
+        .news-entry { margin-bottom: 60px; animation: fadeInUp 1s ease forwards; }
+        .separator { display: flex; align-items: center; text-align: center; margin: 40px 0; }
+        .separator::before, .separator::after { content: ''; flex: 1; border-bottom: 1px solid rgba(212, 175, 55, 0.3); }
+        .separator span { padding: 0 20px; color: var(--gold); font-size: 24px; }
+        
+        .news-card { background: #0a0a0a; border: 1px solid rgba(212, 175, 55, 0.1); border-radius: 10px; overflow: hidden; }
+        .news-card img { width: 100%; height: 450px; object-fit: cover; border-bottom: 2px solid var(--gold); }
+        .news-info { padding: 30px; text-align: right; }
+        .news-info h2 { color: var(--gold); font-size: 28px; }
+
+        /* زر النشر الخاص بك */
+        .admin-trigger {
+            position: fixed; bottom: 30px; left: 30px; background: rgba(212, 175, 55, 0.2);
+            color: var(--gold); width: 50px; height: 50px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; border: 1px solid var(--gold); z-index: 1001;
+        }
+
+        /* نافذة إضافة الخبر */
+        #admin-panel {
+            display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: #111; border: 2px solid var(--gold); padding: 30px; z-index: 2000;
+            width: 90%; max-width: 400px; border-radius: 15px; box-shadow: 0 0 50px #000;
+        }
+        #admin-panel input, #admin-panel textarea {
+            width: 100%; margin-bottom: 15px; padding: 10px; background: #000;
+            border: 1px solid #333; color: #fff; border-radius: 5px; box-sizing: border-box;
+        }
+        #admin-panel button {
+            width: 100%; padding: 10px; background: var(--gold); border: none;
+            color: #000; font-weight: bold; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="museum-header"><h1>تاريخ الحضارة اليمنية</h1></header>
+
+    <div id="museum-timeline"></div>
+
+    <div class="admin-trigger" onclick="checkAuth()"><i class="fas fa-lock"></i></div>
+
+    <div id="admin-panel">
+        <h3 style="color:var(--gold); margin-top:0;">إضافة خبر جديد للمتحف</h3>
+        <input type="text" id="post-title" placeholder="عنوان الخبر (مثلاً: سد مأرب)">
+        <textarea id="post-text" rows="4" placeholder="اكتب تفاصيل الخبر هنا..."></textarea>
+        <input type="text" id="post-img" placeholder="رابط صورة الخبر">
+        <button onclick="publishNews()">نشر الآن في المتحف</button>
+        <button onclick="closePanel()" style="background:transparent; color:#888; margin-top:5px;">إلغاء</button>
+    </div>
+
+    <script>
+        // الكود السري الذي حددته
+        const SECRET_CODE = "77630";
+
+        function checkAuth() {
+            let pass = prompt("أدخل الكود السري للنشر:");
+            if (pass === SECRET_CODE) {
+                document.getElementById('admin-panel').style.display = 'block';
+            } else {
+                alert("عذراً، الكود غير صحيح!");
+            }
+        }
+
+        function closePanel() {
+            document.getElementById('admin-panel').style.display = 'none';
+        }
+
+        function publishNews() {
+            const title = document.getElementById('post-title').value;
+            const text = document.getElementById('post-text').value;
+            const img = document.getElementById('post-img').value;
+
+            if (title && text && img) {
+                addEntryToTimeline(title, text, img, "نشر يدوي موثق");
+                closePanel();
+                // مسح الخانات بعد النشر
+                document.getElementById('post-title').value = '';
+                document.getElementById('post-text').value = '';
+                document.getElementById('post-img').value = '';
+            } else {
+                alert("يرجى ملء كافة الخانات!");
+            }
+        }
+
+        function addEntryToTimeline(title, text, img, source) {
+            const container = document.getElementById('museum-timeline');
+            const html = `
+                <div class="news-entry">
+                    <div class="separator"><span><i class="fas fa-landmark"></i></span></div>
+                    <div class="news-card">
+                        <img src="${img}" onerror="this.src='https://via.placeholder.com/800x450/111/D4AF37?text=Yemen+Museum'">
+                        <div class="news-info">
+                            <span style="border:1px solid var(--gold); padding:2px 8px; font-size:12px; color:var(--gold)">${source}</span>
+                            <h2>${title}</h2>
+                            <p>${text}</p>
+                        </div>
+                    </div>
+                </div>`;
+            container.insertAdjacentHTML('afterbegin', html);
+        }
+
+        // الأخبار التلقائية (AI)
+        const autoDB = [
+            { title: "عرش بلقيس", text: "دراسات حديثة حول هندسة الأعمدة في معبد برآن.", img: "https://bit.ly/yemen-temple" },
+            { title: "نقوش المسند", text: "اكتشافات جديدة في الجوف توثق لغة حمير القديمة.", img: "https://bit.ly/yemen-incense" }
+        ];
+
+        let idx = 0;
+        setInterval(() => {
+            const item = autoDB[idx];
+            addEntryToTimeline(item.title, item.text, item.img, "تحديث AI تلقائي");
+            idx = (idx + 1) % autoDB.length;
+        }, 120000);
+
+        // تشغيل خبر أول فوراً
+        window.onload = () => addEntryToTimeline(autoDB[0].title, autoDB[0].text, autoDB[0].img, "تحديث AI تلقائي");
+    </script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+2026-04-16 23:53:13.339 [info] Extension host with pid 1921 started
+2026-04-17 00:47:44.704 [info] Extension host terminating: renderer disconnected for too long (2)
+2026-04-17 00:47:44.707 [info] Extension host with pid 1921 exiting with code 0

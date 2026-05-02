@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YoBit Global Finance Core | Secure Payment Portal</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        /* التعريفات الأساسية لنظام التصميم */
+        :root {
+            --global-bg: #000000;         /* أسود عميق (فخامة وغموض) */
+            --global-surface: #141414;    /* رمادي صخري معتم للكروت (صلابة وأمان) */
+            --accent-blue: #0052FF;       /* الأزرق الكهربائي النقي (الأمان والتكنولوجيا العالمية) */
+            --accent-gold: #D4AF37;       /* الذهبي الملكي الخافت (التفخيم والموثوقية للـ VIP) */
+            --text-primary: #ffffff;      /* أبيض ناصع للنصوص الرئيسية */
+            --text-secondary: #aaaaaa;    /* رمادي خافت للنصوص الثانوية (راحة للعين) */
+            --border-color: #222222;      /* لون خط الحدود (دقة وتنظيم) */
+            --success-green: #00E676;     /* أخضر ساطع للعمليات الناجحة */
+        }
+
+        body {
+            background-color: var(--global-bg);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif; /* خط عالمي احترافي وحديث */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            -webkit-font-smoothing: antialiased; /* تحسين مظهر الخطوط */
+        }
+
+        .phone-mockup {
+            width: 100%;
+            max-width: 450px; /* عرض احترافي للهواتف الذكية */
+            min-height: 100vh;
+            padding: 25px;
+            box-sizing: border-box;
+            position: relative;
+            padding-bottom: 90px; /* مساحة لشريط التنقل السفلي */
+        }
+
+        /* --- تنسيق الهيدر العالمي --- */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        .logo-branding {
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: -0.5px; /* تباعد ضيق للأحرف (شعور بالحداثة) */
+            background: linear-gradient(90deg, #fff 0%, #aaa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-icon {
+            color: var(--text-secondary);
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* --- تنسيق الكروت العالمية الاحترافية --- */
+        .card {
+            background-color: var(--global-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 16px; /* حواف ناعمة جداً لمظهر حديث */
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(0,82,255,0.15); /* تأثير ظل أزرق خفيف جداً (تفاعل ذكي) */
+        }
+
+        /* --- تنسيق الأزرار الاحترافية العالمية --- */
+        .btn-global {
+            width: 100%;
+            padding: 18px;
+            border-radius: 12px; /* حواف ناعمة */
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            text-align: center;
+            display: inline-block;
+            box-sizing: border-box;
+            letter-spacing: -0.2px;
+        }
+
+        .btn-primary-global {
+            background-color: var(--accent-blue);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,82,255,0.3);
+        }
+
+        .btn-primary-global:hover {
+            background-color: #0042cc;
+            box-shadow: 0 6px 20px rgba(0,82,255,0.4);
+        }
+
+        /* --- تنسيق شريط التنقل السفلي الاحترافي --- */
+        nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(10, 10, 10, 0.95); /* تأثير زجاجي خفيف (تفخيم) */
+            backdrop-filter: blur(10px); /* ضبابية للخلفية (شعور بالحداثة) */
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            z-index: 1000;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            max-width: 450px;
+            margin: auto; /* لمركزته في الشاشات الأكبر */
+        }
+
+        .nav-item {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.2s ease;
+            flex: 1;
+        }
+
+        .nav-item.active {
+            color: var(--accent-blue);
+        }
+
+        .nav-item i {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-mockup">
+        <header>
+            <i class="fas fa-arrow-right header-icon" onclick="history.back()"></i>
+            <span class="logo-branding">GLOBAL FINANCE CORE</span>
+            <i class="fas fa-shield-alt" style="color: var(--accent-blue); font-size: 18px;"></i>
+        </header>
+
+        <div style="text-align: center; margin-top: 10px;">
+            <div style="display: inline-flex; align-items: center; gap: 8px; background-color: rgba(0,230,118,0.1); color: var(--success-green); padding: 8px 15px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 30px;">
+                <img src="https://cryptologos.cc/logos/tether-usdt-logo.png" style="width: 18px; filter: grayscale(1) brightness(2);">
+                USDT Secure Network
+            </div>
+
+            <div style="background: white; padding: 20px; display: inline-block; border-radius: 24px; margin-bottom: 30px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1);">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=0xb7d78935ae21c76c5a534848c137eacda38&ecc=M&margin=0" style="width: 180px; display: block;">
+            </div>
+
+            <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 12px; font-weight: 500;">عنوان المحفظة المخصص لك</p>
+            
+            <div class="card" style="display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 35px; padding: 18px; border-radius: 12px;">
+                <span id="targetAddress" style="font-size: 11px; color: white; word-break: break-all; text-align: left; font-family: 'Courier New', monospace; letter-spacing: 0.5px;">
+                    0xb7d78935ae21c76c5a534848c137eacda38
+                </span>
+                <button class="btn-global btn-primary-global" style="width: auto; padding: 10px 20px; font-size: 13px; margin: 0; border-radius: 8px;" onclick="copyAction()">ينسخ</button>
+            </div>
+
+            <button class="btn-global btn-primary-global" style="font-size: 17px; letter-spacing: -0.5px;">تأكيد الإيداع الآمن</button>
+
+            <div style="text-align: right; font-size: 12px; color: var(--text-secondary); line-height: 2; margin-top: 40px; padding: 20px; background-color: rgba(255,255,255,0.02); border-radius: 12px; border: 1px solid var(--border-color);">
+                <p style="margin: 5px 0;"><i class="fas fa-info-circle" style="color: var(--accent-blue); margin-left: 8px;"></i>يرجى استخدام شبكة <b>BEP20</b> حصراً لإيداع USDT. استخدام شبكة أخرى قد يؤدي إلى فقدان الأصول.</p>
+                <p style="margin: 5px 0;"><i class="fas fa-clock" style="color: var(--accent-blue); margin-left: 8px;"></i>تستغرق التأكيدات عادةً من 1 إلى 3 دقائق. سيتم تحديث رصيدك تلقائياً.</p>
+            </div>
+        </div>
+    </div>
+
+    <nav>
+        <div class="nav-item" onclick="window.location.href='dashboard.html'">
+            <i class="fas fa-chart-line"></i> لوحة التحكم
+        </div>
+        <div class="nav-item" onclick="window.location.href='quantify.html'">
+            <i class="fas fa-brain"></i> الذكاء الاصطناعي
+        </div>
+        <div class="nav-item active">
+            <i class="fas fa-wallet"></i> إيداع
+        </div>
+        <div class="nav-item">
+            <i class="fas fa-user-shield"></i> أنا
+        </div>
+    </nav>
+
+    <script>
+        function copyAction() {
+            const address = document.getElementById('targetAddress').innerText;
+            navigator.clipboard.writeText(address).then(() => {
+                alert('تم نسخ العنوان الآمن بنجاح!');
+            });
+        }
+    </script>
+</body>
+</html>

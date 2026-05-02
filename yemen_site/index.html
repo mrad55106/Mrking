@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البطاش YEMEN | الفخامة الملكية السوداء</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=Amiri:wght@400;700&display=swap');
+
+        :root {
+            --gold: #D4AF37; /* ذهب سبئي عتيق */
+            --deep-black: #000000;
+            --charcoal: #0a0a0a;
+            --soft-white: #f5f5f5;
+        }
+
+        body {
+            background-color: var(--deep-black);
+            color: var(--soft-white);
+            font-family: 'Amiri', serif;
+            margin: 0;
+            overflow-x: hidden;
+            /* خلفية هندسية سوداء متدرجة لعمق سينمائي دون بطء */
+            background-image: radial-gradient(circle at center, #111 0%, #000 100%);
+        }
+
+        /* تنسيق شعار الموقع "البطاش YEMEN" الفخم والمضيء (تدرج سينمائي) */
+        .site-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(to bottom, #111, #000);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .site-logo {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 50px;
+            display: inline-block;
+            background: linear-gradient(135deg, #fff 0%, var(--gold) 50%, #fff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* القسم الرئيسي السينمائي الأسود الملكي */
+        .hero-section {
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            /* إزالة الصورة الخلفية تماماً لسرعة التحميل */
+        }
+
+        .hero-section p.sub-title {
+            letter-spacing: 5px;
+            color: var(--gold);
+            font-size: 18px;
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        .hero-section h1 {
+            font-size: 80px;
+            margin: 0;
+            letter-spacing: 15px;
+            color: #fff;
+            text-shadow: 0 0 15px rgba(255,255,255,0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-desc {
+            font-size: 22px;
+            max-width: 650px;
+            color: #aaa;
+            margin-top: 15px;
+            line-height: 1.8;
+        }
+
+        /* شبكة الأزرار الحضارية المحدثة (الواضحة والسريعة) */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 50px;
+            max-width: 1200px;
+            margin: -100px auto 0;
+            position: relative;
+            z-index: 100;
+        }
+
+        .yemen-card {
+            background: rgba(10, 10, 10, 0.95);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            text-decoration: none;
+            color: var(--soft-white);
+            backdrop-filter: blur(10px);
+        }
+
+        .yemen-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            border-color: var(--gold);
+            box-shadow: 0 15px 60px rgba(212, 175, 55, 0.2);
+            background: #111;
+        }
+
+        /* الأيقونات المخصصة المصغرة (Thumbnails) */
+        .icon-box {
+            font-size: 40px;
+            color: var(--gold);
+            margin-bottom: 25px;
+            display: block;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .card-title {
+            font-size: 26px;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: #aaa;
+            line-height: 1.8;
+            padding: 0 10px;
+        }
+
+        /* زخرفة القمريات الخلفية الثابتة */
+        .qamaria-bg {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80vh;
+            opacity: 0.02;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="site-logo">البطاش YEMEN</div>
+    </header>
+
+    <section class="hero-section">
+        <p class="sub-title">حيثُ بدأ الزمانُ..</p>
+        <h1>سَبأ و حِمير</h1>
+        <p class="hero-desc">بوابة التاريخ الحضاري لأصل العرب والعروبة، تاريخٌ يمتد لسبعة آلاف عام.</p>
+    </section>
+
+    <div class="nav-grid">
+        <a href="history.html" class="yemen-card">
+            <div class="icon-box"><i class="fas fa-history"></i></div>
+            <span class="card-title">تاريخنا الأسطوري</span>
+            <p class="card-desc">رحلة عبر مملكة سبأ وحمير، واستكشاف كنوز حضارة الـ 7 آلاف عام.</p>
+        </a>
+
+        <a href="heritage.html" class="yemen-card">
+            <div class="icon-box"><i class="fas fa-fist-raised"></i></div>
+            <span class="card-title">الجَنبية والهوية</span>
+            <p class="card-desc">تفاصيل رمز العزة والكرامة اليمنيّة، وفنون صناعة الجنبية الأصيلة.</p>
+        </a>
+
+        <a href="architecture.html" class="yemen-card">
+            <div class="icon-box"><i class="fas fa-university"></i></div>
+            <span class="card-title">فن العمارة</span>
+            <p class="card-desc">استكشف شبام وحضرموت وعمارة صنعاء التي أبهرت العالم.</p>
+        </a>
+
+        <a href="gallery.html" class="yemen-card">
+            <div class="icon-box"><i class="fas fa-camera-retro"></i></div>
+            <span class="card-title">عدسة اليمن السينمائية</span>
+            <p class="card-desc">مشاهد سينمائية لجمال الطبيعة في سقطرى وجبال صنعاء ووديان حضرموت.</p>
+        </a>
+    </div>
+
+    <i class="fas fa-dharmachakra qamaria-bg"></i>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+0 verbose cli /usr/local/nvm/versions/node/v24.14.1/bin/node /usr/local/nvm/versions/node/v24.14.1/bin/npm
+1 info using npm@11.12.1
+2 info using node@v24.14.1
+3 silly config load:file:/usr/local/nvm/versions/node/v24.14.1/lib/node_modules/npm/npmrc
+4 silly config load:file:/home/mmm776307301/awareness-project/.npmrc
+5 silly config load:file:/home/mmm776307301/.npmrc
+6 silly config load:file:/usr/local/nvm/versions/node/v24.14.1/etc/npmrc
+7 verbose title npm init
+8 verbose argv "init" "--yes"
+9 verbose logfile logs-max:10 dir:/home/mmm776307301/.npm/_logs/2026-04-13T21_02_31_411Z-
+10 verbose logfile /home/mmm776307301/.npm/_logs/2026-04-13T21_02_31_411Z-debug-0.log
+11 silly logfile start cleaning logs, removing 102 files
+12 silly package data {
+12 silly package data   name: 'awareness-project',
+12 silly package data   version: '1.0.0',
+12 silly package data   description: '',
+12 silly package data   main: 'index.js',
+12 silly package data   scripts: { test: 'echo "Error: no test specified" && exit 1' },
+12 silly package data   keywords: [],
+12 silly package data   author: '',
+12 silly package data   license: 'ISC',
+12 silly package data   type: 'commonjs'
+12 silly package data }
+13 verbose cwd /home/mmm776307301/awareness-project
+14 verbose os Linux 6.6.123+
+15 verbose node v24.14.1
+16 verbose npm  v11.12.1
+17 verbose exit 0
+18 info ok

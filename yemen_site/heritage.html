@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>الهوية والجنبية | متحف البطاش</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --gold: #D4AF37; --black: #000; }
+        body { background: var(--black); color: #fff; font-family: 'Amiri', serif; margin: 0; text-align: center; background-image: radial-gradient(circle at center, #111 0%, #000 100%); }
+        .museum-header { padding: 60px 20px; border-bottom: 1px solid rgba(212, 175, 55, 0.1); }
+        .museum-header h1 { color: var(--gold); font-size: 50px; text-shadow: 0 0 20px rgba(212, 175, 55, 0.3); margin: 0; }
+        #museum-timeline { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .news-entry { margin-bottom: 60px; animation: fadeInUp 1s ease forwards; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .separator { display: flex; align-items: center; text-align: center; margin: 40px 0; }
+        .separator::before, .separator::after { content: ''; flex: 1; border-bottom: 1px solid rgba(212, 175, 55, 0.3); }
+        .separator span { padding: 0 20px; color: var(--gold); font-size: 24px; }
+        .news-card { background: #0a0a0a; border: 1px solid rgba(212, 175, 55, 0.1); border-radius: 10px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+        .news-card img { width: 100%; height: 450px; object-fit: cover; border-bottom: 2px solid var(--gold); }
+        .news-info { padding: 30px; text-align: right; }
+        .news-info h2 { color: var(--gold); font-size: 28px; margin: 0 0 15px 0; }
+        .news-info p { font-size: 19px; line-height: 1.8; color: #ccc; }
+        .back-btn { position: fixed; bottom: 30px; left: 30px; background: var(--gold); color: #000; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; z-index: 1000; }
+    </style>
+</head>
+<body>
+    <header class="museum-header"><h1>رَمزُ العِزّةِ والكرامة</h1></header>
+    <div id="museum-timeline"></div>
+    <a href="index.html" class="back-btn"><i class="fas fa-home"></i></a>
+    <script>
+        const database = [
+            { title: "نصل الجنبية الصيفاني", text: "يعتبر أغلى أنواع الخناجر اليمينة، ويصنع مقبضه من قرن وحيد القرن النادر، ويتوارثه الأبناء كرمز للسيادة.", img: "https://bit.ly/yemen-heritage-1" },
+            { title: "نقوش الفضة البوسانية", text: "فن يمني عريق في صياغة الحلي الفضية، يعتمد على تشكيل خيوط الفضة الدقيقة لتكوين لوحات فنية تلبسها المرأة اليمنية.", img: "https://bit.ly/yemen-silver" }
+        ];
+        let idx = 0;
+        function update() {
+            const container = document.getElementById('museum-timeline');
+            const item = database[idx];
+            idx = (idx + 1) % database.length;
+            const html = `<div class="news-entry"><div class="separator"><span><i class="fas fa-shield-alt"></i></span></div><div class="news-card"><img src="${item.img}"><div class="news-info"><h2>${item.title}</h2><p>${item.text}</p></div></div></div>`;
+            container.insertAdjacentHTML('afterbegin', html);
+        }
+        setInterval(update, 120000); update();
+    </script>
+</body>
+</html>

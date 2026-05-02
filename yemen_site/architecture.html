@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>فن العمارة | متحف البطاش</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* نفس التنسيقات السابقة لتوحيد الفخامة */
+        :root { --gold: #D4AF37; --black: #000; }
+        body { background: var(--black); color: #f0f0f0; font-family: 'Amiri', serif; margin: 0; text-align: center; }
+        .header { padding: 60px 20px; }
+        .header h1 { color: var(--gold); font-size: 45px; }
+        #arch-timeline { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .news-card { background: #0a0a0a; border: 1px solid rgba(212, 175, 55, 0.1); border-radius: 10px; overflow: hidden; margin-bottom: 50px; animation: fadeInUp 1s ease; }
+        .news-card img { width: 100%; height: 450px; object-fit: cover; border-bottom: 2px solid var(--gold); }
+        .news-info { padding: 30px; text-align: right; }
+        .news-info h2 { color: var(--gold); }
+        .separator { display: flex; align-items: center; margin: 40px 0; }
+        .separator::before, .separator::after { content: ''; flex: 1; border-bottom: 1px solid rgba(212,175,55,0.2); }
+        .separator i { padding: 0 20px; color: var(--gold); font-size: 20px; }
+    </style>
+</head>
+<body>
+    <header class="header"><h1>ناطحات السحاب الأولى</h1><p style="color:var(--gold)">عجائب البنيان اليمني</p></header>
+    <div id="arch-timeline"></div>
+    <script>
+        const archDB = [
+            { title: "مانهاتن الصحراء: شبام", text: "تعد مدينة شبام بحضرموت أول مدينة في العالم تبني ناطحات سحاب من الطين، حيث تصل بعض منازلها إلى 8 طوابق.", img: "https://images.unsplash.com/photo-1541410945376-a7873696ac91?q=80&w=1200", source: "تقرير اليونسكو للعمارة" },
+            { title: "القمريات الصنعانية", text: "القمريات ليست مجرد زينة، بل هي فن يمني يجمع بين الضوء الملون والخصوصية، وتصنع يدوياً من الجص والزجاج.", img: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?q=80&w=1200", source: "مركز التراث المعماري" }
+        ];
+        let idx = 0;
+        function update() {
+            const container = document.getElementById('arch-timeline');
+            const item = archDB[idx];
+            idx = (idx + 1) % archDB.length;
+            const html = `<div class="separator"><i class="fas fa-city"></i></div><div class="news-card"><img src="${item.img}"><div class="news-info"><h2>${item.title}</h2><p>${item.text}</p></div></div>`;
+            container.insertAdjacentHTML('afterbegin', html);
+        }
+        setInterval(update, 120000); update();
+    </script>
+</body>
+</html>

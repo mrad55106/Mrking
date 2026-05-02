@@ -1,0 +1,9 @@
+./search_tool.py:TARGET_DOMAIN = "https://app.orgmeter.com"
+./search_tool.py:    paths = [f"/api/{k}" for k in KEYWORDS] + [f"/{k}.json" for k in KEYWORDS] + ["/api/v1/config/details"]
+./ghost.py:URL = "https://app.orgmeter.com"
+./ghost.py:    "/api/v1/admin/financial/export-all",
+./ghost.py:    "/api/v1/vault/master-credentials",
+./ghost.py:    "/api/v1/system/debug-logs",
+./ghost.py:    "/api/v1/company/transactions/full-history",
+./ghost.py:    "/api/v1/crypto/wallets/private-keys",
+./ghost.py:    "/api/v1/settings/environment-variables"

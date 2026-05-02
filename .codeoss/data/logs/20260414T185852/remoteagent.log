@@ -1,0 +1,111 @@
+2026-04-14 18:58:52.942 [info] 
+
+
+
+
+2026-04-14 18:58:53.024 [info] Extension host agent started.
+2026-04-14 18:59:01.743 [info] [127.0.0.1][f4530535][ExtensionHostConnection] New connection established.
+2026-04-14 18:59:01.744 [info] [127.0.0.1][acd6bc84][ManagementConnection] New connection established.
+2026-04-14 18:59:02.733 [info] [127.0.0.1][f4530535][ExtensionHostConnection] <1420> Launched Extension Host Process.
+2026-04-14 18:59:04.095 [info] [127.0.0.1][f4530535][ExtensionHostConnection] <1420> [reconnection-grace-time] Extension host: read VSCODE_RECONNECTION_GRACE_TIME=10800000ms (10800s)
+
+2026-04-14 19:02:47.010 [info] [127.0.0.1][acd6bc84][ManagementConnection] The client has disconnected, will wait for reconnection 3h before disposing...
+2026-04-14 19:29:07.401 [info] [127.0.0.1][acd6bc84][ManagementConnection] Another client has connected, will shorten the wait for reconnection 5m before disposing...
+2026-04-14 19:29:07.403 [info] [127.0.0.1][6b01c06c][ManagementConnection] New connection established.
+2026-04-14 19:29:08.095 [info] [127.0.0.1][dc8d1060][ExtensionHostConnection] New connection established.
+2026-04-14 19:29:08.131 [info] [127.0.0.1][dc8d1060][ExtensionHostConnection] <1539> Launched Extension Host Process.
+2026-04-14 19:29:09.257 [info] [127.0.0.1][dc8d1060][ExtensionHostConnection] <1539> [reconnection-grace-time] Extension host: read VSCODE_RECONNECTION_GRACE_TIME=10800000ms (10800s)
+
+2026-04-14 19:31:19.473 [info] [127.0.0.1][6b01c06c][ManagementConnection] The client has reconnected.
+2026-04-14 19:31:20.993 [info] [127.0.0.1][dc8d1060][ExtensionHostConnection] The client has reconnected.
+2026-04-14 19:33:04.604 [info] [127.0.0.1][6b01c06c][ManagementConnection] The client has disconnected gracefully, so the connection will be disposed.
+2026-04-14 19:33:04.727 [info] [127.0.0.1][dc8d1060][ExtensionHostConnection] <1539> Extension Host Process exited with code: 0, signal: null.
+2026-04-14 19:34:07.606 [info] [127.0.0.1][f4530535][ExtensionHostConnection] <1420> Extension Host Process exited with code: 0, signal: null.
+2026-04-14 19:34:08.064 [info] [127.0.0.1][acd6bc84][ManagementConnection] The reconnection short grace time of 5m has expired, so the connection will be disposed.
+2026-04-14 19:34:30.136 [info] [127.0.0.1][72a8edc1][ManagementConnection] New connection established.
+2026-04-14 19:34:31.049 [info] [127.0.0.1][643dd4c6][ExtensionHostConnection] New connection established.
+2026-04-14 19:34:31.065 [info] [127.0.0.1][643dd4c6][ExtensionHostConnection] <1614> Launched Extension Host Process.
+2026-04-14 19:34:32.140 [info] [127.0.0.1][643dd4c6][ExtensionHostConnection] <1614> [reconnection-grace-time] Extension host: read VSCODE_RECONNECTION_GRACE_TIME=10800000ms (10800s)
+
+2026-04-14 19:42:45.033 [info] [127.0.0.1][72a8edc1][ManagementConnection] The client has disconnected, will wait for reconnection 3h before disposing...
+2026-04-14 19:46:15.137 [info] [127.0.0.1][72a8edc1][ManagementConnection] Another client has connected, will shorten the wait for reconnection 5m before disposing...
+2026-04-14 19:46:15.138 [info] [127.0.0.1][72a8edc1][ManagementConnection] The client has reconnected.
+2026-04-14 19:48:28.982 [info] [127.0.0.1][72a8edc1][ManagementConnection] The client has reconnected.
+2026-04-14 19:53:04.407 [info] [127.0.0.1][72a8edc1][ManagementConnection] The client has reconnected.
+2026-04-14 19:59:39.754 [info] [127.0.0.1][72a8edc1][ManagementConnection] The client has reconnected.
+2026-04-14 20:14:25.540 [info] [127.0.0.1][72a8edc1][ManagementConnection] The client has reconnected.
+2026-04-14 20:35:04.631 [info] [127.0.0.1][72a8edc1][ManagementConnection] The client has disconnected, will wait for reconnection 3h before disposing...
+2026-04-14 20:48:25.680 [info] [127.0.0.1][72a8edc1][ManagementConnection] Another client has connected, will shorten the wait for reconnection 5m before disposing...
+2026-04-14 20:48:25.682 [info] [127.0.0.1][b015721b][ManagementConnection] New connection established.
+2026-04-14 20:48:25.683 [info] [127.0.0.1][e3fa1eac][ExtensionHostConnection] New connection established.
+2026-04-14 20:48:25.692 [info] [127.0.0.1][e3fa1eac][ExtensionHostConnection] <2336> Launched Extension Host Process.
+2026-04-14 20:48:26.140 [info] [127.0.0.1][e3fa1eac][ExtensionHostConnection] <2336> [reconnection-grace-time] Extension host: read VSCODE_RECONNECTION_GRACE_TIME=10800000ms (10800s)
+
+2026-04-14 20:48:46.807 [info] [127.0.0.1][b015721b][ManagementConnection] The client has reconnected.
+2026-04-14 20:48:57.052 [info] [127.0.0.1][b015721b][ManagementConnection] The client has reconnected.
+2026-04-14 20:53:25.810 [info] [127.0.0.1][72a8edc1][ManagementConnection] The reconnection short grace time of 5m has expired, so the connection will be disposed.
+2026-04-14 20:53:25.939 [info] [127.0.0.1][643dd4c6][ExtensionHostConnection] <1614> Extension Host Process exited with code: 0, signal: null.
+2026-04-14 20:53:34.859 [info] [127.0.0.1][b015721b][ManagementConnection] The client has disconnected, will wait for reconnection 3h before disposing...
+2026-04-14 20:53:57.344 [info] [127.0.0.1][e3fa1eac][ExtensionHostConnection] <2336> Extension Host Process exited with code: 0, signal: null.
+2026-04-14 20:55:08.567 [info] [127.0.0.1][b015721b][ManagementConnection] Another client has connected, will shorten the wait for reconnection 5m before disposing...
+2026-04-14 20:55:08.569 [error] [127.0.0.1][e3fa1eac][ExtensionHostConnection] Unknown reconnection token (seen before).
+2026-04-14 20:55:09.066 [info] [127.0.0.1][b015721b][ManagementConnection] The client has reconnected.
+2026-04-14 20:55:39.543 [info] [127.0.0.1][e1f43d9a][ExtensionHostConnection] New connection established.
+2026-04-14 20:55:39.552 [info] [127.0.0.1][e1f43d9a][ExtensionHostConnection] <2385> Launched Extension Host Process.
+2026-04-14 20:55:40.030 [info] [127.0.0.1][e1f43d9a][ExtensionHostConnection] <2385> [reconnection-grace-time] Extension host: read VSCODE_RECONNECTION_GRACE_TIME=10800000ms (10800s)
+
+2026-04-14 20:57:13.845 [info] [127.0.0.1][e1f43d9a][ExtensionHostConnection] The client has reconnected.
+2026-04-14 20:57:15.153 [info] [127.0.0.1][b015721b][ManagementConnection] The client has reconnected.
+2026-04-14 21:04:23.667 [info] [127.0.0.1][b015721b][ManagementConnection] The client has reconnected.
+2026-04-14 21:11:57.321 [info] [127.0.0.1][b015721b][ManagementConnection] The client has reconnected.
+2026-04-14 21:17:51.320 [info] [127.0.0.1][b015721b][ManagementConnection] The client has reconnected.
+2026-04-14 21:26:35.509 [info] [127.0.0.1][b015721b][ManagementConnection] The client has reconnected.
+2026-04-14 21:26:35.902 [info] [127.0.0.1][e1f43d9a][ExtensionHostConnection] The client has reconnected.
+2026-04-14 21:31:44.847 [info] [127.0.0.1][b015721b][ManagementConnection] The client has reconnected.
+2026-04-14 21:31:45.251 [info] [127.0.0.1][e1f43d9a][ExtensionHostConnection] The client has reconnected.
+2026-04-14 21:45:05.050 [info] [127.0.0.1][b015721b][ManagementConnection] The client has disconnected gracefully, so the connection will be disposed.
+2026-04-14 21:57:51.369 [info] [127.0.0.1][0778ae59][ManagementConnection] New connection established.
+2026-04-14 21:57:51.469 [info] [127.0.0.1][2ce42cfb][ExtensionHostConnection] New connection established.
+2026-04-14 21:57:51.477 [info] [127.0.0.1][2ce42cfb][ExtensionHostConnection] <4138> Launched Extension Host Process.
+2026-04-14 21:57:52.168 [info] [127.0.0.1][2ce42cfb][ExtensionHostConnection] <4138> [reconnection-grace-time] Extension host: read VSCODE_RECONNECTION_GRACE_TIME=10800000ms (10800s)
+
+2026-04-14 22:01:48.398 [info] [127.0.0.1][0778ae59][ManagementConnection] The client has disconnected, will wait for reconnection 3h before disposing...
+2026-04-14 22:02:51.575 [info] [127.0.0.1][e1f43d9a][ExtensionHostConnection] <2385> Extension Host Process exited with code: 0, signal: null.
+2026-04-14 22:08:53.763 [info] [127.0.0.1][0778ae59][ManagementConnection] Another client has connected, will shorten the wait for reconnection 5m before disposing...
+2026-04-14 22:08:53.764 [info] [127.0.0.1][2ce42cfb][ExtensionHostConnection] The client has reconnected.
+2026-04-14 22:08:54.420 [info] [127.0.0.1][0778ae59][ManagementConnection] The client has reconnected.
+2026-04-14 22:19:25.927 [info] [127.0.0.1][0778ae59][ManagementConnection] The client has reconnected.
+2026-04-14 22:24:15.962 [info] [127.0.0.1][0778ae59][ManagementConnection] The client has disconnected, will wait for reconnection 3h before disposing...
+2026-04-14 22:28:14.128 [info] [127.0.0.1][0778ae59][ManagementConnection] Another client has connected, will shorten the wait for reconnection 5m before disposing...
+2026-04-14 22:28:14.129 [info] [127.0.0.1][0778ae59][ManagementConnection] The client has reconnected.
+2026-04-14 22:32:27.518 [info] [127.0.0.1][0778ae59][ManagementConnection] The client has disconnected, will wait for reconnection 3h before disposing...
+2026-04-14 22:51:00.990 [info] [127.0.0.1][0778ae59][ManagementConnection] Another client has connected, will shorten the wait for reconnection 5m before disposing...
+2026-04-14 22:51:00.992 [info] [127.0.0.1][2ce42cfb][ExtensionHostConnection] The client has reconnected.
+2026-04-14 22:51:01.366 [info] [127.0.0.1][0778ae59][ManagementConnection] The client has reconnected.
+2026-04-14 22:52:37.598 [info] [127.0.0.1][0778ae59][ManagementConnection] The client has reconnected.
+2026-04-14 22:56:18.882 [info] [127.0.0.1][0778ae59][ManagementConnection] The client has disconnected gracefully, so the connection will be disposed.
+2026-04-14 22:56:18.996 [info] [127.0.0.1][2ce42cfb][ExtensionHostConnection] <4138> Extension Host Process exited with code: 0, signal: null.
+2026-04-14 22:56:42.673 [info] [127.0.0.1][1f349acf][ManagementConnection] New connection established.
+2026-04-14 22:56:42.781 [info] [127.0.0.1][1e8ce8a4][ExtensionHostConnection] New connection established.
+2026-04-14 22:56:42.789 [info] [127.0.0.1][1e8ce8a4][ExtensionHostConnection] <4722> Launched Extension Host Process.
+2026-04-14 22:56:43.469 [info] [127.0.0.1][1e8ce8a4][ExtensionHostConnection] <4722> [reconnection-grace-time] Extension host: read VSCODE_RECONNECTION_GRACE_TIME=10800000ms (10800s)
+
+2026-04-14 22:57:28.372 [info] [127.0.0.1][1f349acf][ManagementConnection] The client has reconnected.
+2026-04-14 22:57:28.784 [info] [127.0.0.1][1e8ce8a4][ExtensionHostConnection] The client has reconnected.
+2026-04-14 23:00:30.944 [info] [127.0.0.1][1f349acf][ManagementConnection] The client has disconnected, will wait for reconnection 3h before disposing...
+2026-04-14 23:01:12.603 [info] [127.0.0.1][1f349acf][ManagementConnection] Another client has connected, will shorten the wait for reconnection 5m before disposing...
+2026-04-14 23:01:12.604 [info] [127.0.0.1][1f349acf][ManagementConnection] The client has reconnected.
+2026-04-14 23:01:13.028 [info] [127.0.0.1][1e8ce8a4][ExtensionHostConnection] The client has reconnected.
+2026-04-14 23:03:39.815 [info] [127.0.0.1][1f349acf][ManagementConnection] The client has reconnected.
+2026-04-14 23:12:18.819 [info] [127.0.0.1][1e8ce8a4][ExtensionHostConnection] The client has reconnected.
+2026-04-14 23:12:37.457 [info] [127.0.0.1][1f349acf][ManagementConnection] The client has reconnected.
+2026-04-14 23:18:42.894 [info] [127.0.0.1][1f349acf][ManagementConnection] The client has disconnected, will wait for reconnection 3h before disposing...
+2026-04-14 23:42:23.213 [info] [127.0.0.1][1f349acf][ManagementConnection] Another client has connected, will shorten the wait for reconnection 5m before disposing...
+2026-04-14 23:42:23.214 [info] [127.0.0.1][e3e96ed0][ManagementConnection] New connection established.
+2026-04-14 23:42:23.356 [info] [127.0.0.1][7fadb0ba][ExtensionHostConnection] New connection established.
+2026-04-14 23:42:23.364 [info] [127.0.0.1][7fadb0ba][ExtensionHostConnection] <4878> Launched Extension Host Process.
+2026-04-14 23:42:24.032 [info] [127.0.0.1][7fadb0ba][ExtensionHostConnection] <4878> [reconnection-grace-time] Extension host: read VSCODE_RECONNECTION_GRACE_TIME=10800000ms (10800s)
+
+2026-04-14 23:42:40.309 [info] [127.0.0.1][e3e96ed0][ManagementConnection] The client has disconnected gracefully, so the connection will be disposed.
+2026-04-14 23:47:23.459 [info] [127.0.0.1][1f349acf][ManagementConnection] The reconnection short grace time of 5m has expired, so the connection will be disposed.
+2026-04-14 23:47:23.497 [info] [127.0.0.1][1e8ce8a4][ExtensionHostConnection] <4722> Extension Host Process exited with code: 0, signal: null.

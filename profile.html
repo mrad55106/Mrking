@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي | YoBit</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --main-blue: #0052FF; --bg: #000; --card: #111; --text: #fff; --gray: #888; }
+        body { background: var(--bg); color: var(--text); font-family: sans-serif; margin: 0; padding-bottom: 80px; }
+        .container { max-width: 420px; margin: 0 auto; padding: 20px; }
+        
+        /* كرت الحساب المحدث */
+        .user-card { 
+            background: linear-gradient(135deg, #1a1a1a, #000); 
+            padding: 25px; border-radius: 20px; margin-bottom: 25px;
+            border: 1px solid #222; position: relative; overflow: hidden;
+        }
+        .user-info h3 { margin: 0; font-size: 18px; color: var(--main-blue); }
+        .user-info p { margin: 5px 0; font-size: 12px; color: var(--gray); }
+
+        /* قائمة الخيارات بأسلوب فخم */
+        .menu-list { background: var(--card); border-radius: 20px; border: 1px solid #222; overflow: hidden; }
+        .menu-item { 
+            display: flex; align-items: center; justify-content: space-between; 
+            padding: 18px 20px; border-bottom: 1px solid #222; cursor: pointer;
+        }
+        .menu-item:last-child { border-bottom: none; }
+        .menu-item i.icon { width: 30px; color: var(--main-blue); font-size: 18px; }
+        .menu-item span { flex: 1; margin-right: 15px; font-size: 14px; }
+        .menu-item i.arrow { color: #333; font-size: 12px; }
+
+        /* بوتون الخروج */
+        .logout-btn { 
+            width: 100%; padding: 15px; background: rgba(255, 50, 50, 0.1); 
+            color: #ff3333; border: 1px solid rgba(255, 50, 50, 0.2); 
+            border-radius: 15px; margin-top: 25px; cursor: pointer; font-weight: bold;
+        }
+
+        nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); display: flex; justify-content: space-around; padding: 12px; border-top: 1px solid #222; max-width: 450px; margin: auto; }
+        .nav-link { color: var(--gray); text-decoration: none; font-size: 10px; text-align: center; flex: 1; }
+        .nav-link.active { color: var(--main-blue); }
+        .nav-link i { display: block; font-size: 20px; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="user-card">
+            <div class="user-info">
+                <p>مرحباً بك</p>
+                <h3>mmm776307301@gmail.com</h3>
+                <div style="margin-top: 15px; display: flex; gap: 10px;">
+                    <span style="background: var(--main-blue); font-size: 10px; padding: 4px 10px; border-radius: 5px;">UID: 476561</span>
+                    <span style="background: #222; font-size: 10px; padding: 4px 10px; border-radius: 5px;">VIP 0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-list">
+            <div class="menu-item"><i class="fas fa-wallet icon"></i><span>تفاصيل المحفظة</span><i class="fas fa-chevron-left arrow"></i></div>
+            <div class="menu-item"><i class="fas fa-users icon"></i><span>فريق العمل</span><i class="fas fa-chevron-left arrow"></i></div>
+            <div class="menu-item"><i class="fas fa-download icon"></i><span>تحميل التطبيق</span><i class="fas fa-chevron-left arrow"></i></div>
+            <div class="menu-item"><i class="fas fa-shield-alt icon"></i><span>مركز الأمان</span><i class="fas fa-chevron-left arrow"></i></div>
+            <div class="menu-item"><i class="fas fa-info-circle icon"></i><span>عن المنصة</span><i class="fas fa-chevron-left arrow"></i></div>
+        </div>
+
+        <button class="logout-btn" onclick="location.href='login.html'">تسجيل الخروج</button>
+    </div>
+
+    <nav>
+        <a href="dashboard.html" class="nav-link"><i class="fas fa-home"></i>الرئيسية</a>
+        <a href="invest.html" class="nav-link"><i class="fas fa-bolt"></i>المستثمر</a>
+        <a href="profile.html" class="nav-link active"><i class="fas fa-user-circle"></i>أنا</a>
+    </nav>
+</body>
+</html>

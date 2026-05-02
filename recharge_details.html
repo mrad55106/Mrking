@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YoBit | إيداع ERC20</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --main-blue: #0052FF; --bg: #000; --card: #111; --text: #fff; --gray: #888; }
+        body { background: var(--bg); color: var(--text); font-family: sans-serif; margin: 0; padding: 20px; text-align: center; }
+        
+        header { display: flex; align-items: center; margin-bottom: 25px; }
+        header i { font-size: 20px; cursor: pointer; margin-left: 15px; }
+
+        /* تنبيه الشبكة الهام */
+        .network-warning {
+            background: rgba(255, 153, 0, 0.1);
+            border: 1px solid #ff9900;
+            color: #ff9900;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .qr-section { background: #fff; padding: 15px; border-radius: 15px; display: inline-block; margin-bottom: 20px; }
+        
+        .address-box { 
+            background: var(--card); border: 1px solid #222; padding: 18px; 
+            border-radius: 12px; display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 10px; font-size: 11px; word-break: break-all;
+        }
+
+        .network-info {
+            display: flex; justify-content: space-between;
+            padding: 10px; font-size: 13px; color: var(--gray);
+            margin-bottom: 25px; border-bottom: 1px solid #222;
+        }
+
+        .btn-done {
+            background: var(--main-blue); color: #fff; border: none; width: 100%;
+            padding: 16px; border-radius: 12px; font-weight: bold; cursor: pointer;
+        }
+
+        /* شاشة التحقق */
+        .loading-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); display: none; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 2000;
+        }
+        .loader {
+            border: 5px solid #1a1a1a; border-top: 5px solid var(--main-blue);
+            border-radius: 50%; width: 60px; height: 60px;
+            animation: spin 1s linear infinite; margin-bottom: 25px;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .error-modal {
+            background: var(--card); padding: 35px; border-radius: 25px;
+            border: 1px solid #333; width: 85%; max-width: 350px; display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <i class="fas fa-chevron-right" onclick="location.href='dashboard.html'"></i>
+        <span style="font-size: 18px; font-weight: bold;">إيداع USDT</span>
+    </header>
+
+    <div class="network-warning">
+        <i class="fas fa-exclamation-triangle"></i> تأكد من اختيار شبكة <b>Ethereum (ERC20)</b> لتجنب فقدان الأصول.
+    </div>
+
+    <div class="qr-section">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=0xDF69bF055cafC3092afb3F2574038be37D1FF16c" alt="QR Code">
+    </div>
+
+    <div class="network-info">
+        <span>العملة: <b>USDT</b></span>
+        <span>الشبكة: <b style="color:var(--main-blue);">ERC20</b></span>
+    </div>
+
+    <p style="color: var(--gray); font-size: 13px; margin-bottom: 10px; text-align: right; padding-right: 5px;">عنوان الإيداع:</p>
+    <div class="address-box">
+        <span id="walletAddr" style="color: #eee;">0xDF69bF055cafC3092afb3F2574038be37D1FF16c</span>
+        <i class="fas fa-copy" style="color: var(--main-blue); cursor: pointer; font-size: 18px;" onclick="copyAddr()"></i>
+    </div>
+
+    <button class="btn-done" onclick="startVerification()">اكتملت عملية الإيداع</button>
+
+    <div id="loadingScreen" class="loading-overlay">
+        <div id="loaderAnim" class="loader"></div>
+        <div id="statusText" style="color: #fff; font-size: 16px;">جاري فحص بلوكشين ERC20...</div>
+        
+        <div id="errorBox" class="error-modal">
+            <i class="fas fa-times-circle" style="color: #ff3b30; font-size: 55px; margin-bottom: 20px;"></i>
+            <h2 style="margin: 0 0 10px 0; font-size: 20px;">لم يتم العثور على إيداع</h2>
+            <p style="font-size: 13px; color: #aaa; line-height: 1.6;">نظام التحقق الذكي لم يجد أي عمليات مؤكدة على شبكة ERC20 لهذا العنوان. يرجى التأكد من دفع رسوم الغاز (Gas Fees) والمحاولة مجدداً.</p>
+            <button class="btn-done" style="margin-top: 25px; background: #222;" onclick="closeAll()">إعادة المحاولة</button>
+        </div>
+    </div>
+
+    <script>
+        function copyAddr() {
+            const addr = document.getElementById('walletAddr').innerText;
+            navigator.clipboard.writeText(addr);
+            alert("تم نسخ عنوان ERC20 بنجاح");
+        }
+
+        function startVerification() {
+            document.getElementById('loadingScreen').style.display = 'flex';
+            document.getElementById('loaderAnim').style.display = 'block';
+            document.getElementById('statusText').style.display = 'block';
+            document.getElementById('errorBox').style.display = 'none';
+
+            setTimeout(function() {
+                document.getElementById('loaderAnim').style.display = 'none';
+                document.getElementById('statusText').style.display = 'none';
+                document.getElementById('errorBox').style.display = 'block';
+            }, 10000); 
+        }
+
+        function closeAll() {
+            document.getElementById('loadingScreen').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>

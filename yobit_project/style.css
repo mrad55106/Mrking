@@ -1,0 +1,11 @@
+/* style.css */
+:root { --main-purple: #7d5fff; --bg-black: #000; --card-bg: #1a1a1a; }
+body { background-color: var(--bg-black); color: white; font-family: sans-serif; margin: 0; direction: rtl; }
+.container { max-width: 420px; margin: auto; padding: 20px; min-height: 100vh; }
+.logo-box { background: #00aaff; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 10px; }
+.input-group { margin-bottom: 15px; border-bottom: 1px solid #333; }
+.input-group input { width: 100%; background: none; border: none; color: white; padding: 12px 5px; outline: none; }
+.btn-primary { width: 100%; background: var(--main-purple); border: none; padding: 15px; border-radius: 10px; color: white; font-weight: bold; margin-top: 20px; cursor: pointer; }
+.btn-outline { width: 100%; background: none; border: 1px solid #333; padding: 15px; border-radius: 10px; color: var(--main-purple); margin-top: 10px; cursor: pointer; }
+.card { background: var(--card-bg); padding: 20px; border-radius: 15px; margin-top: 20px; }
+.nav-bottom { position: fixed; bottom: 0; left: 0; right: 0; background: #1a1a1a; display: flex; justify-content: space-around; padding: 10px; border-top: 1px solid #333; }

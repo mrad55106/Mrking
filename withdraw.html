@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YoBit Global | السحب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --main-blue: #0052FF; --bg: #000; --card: #111; --text: #fff; --gray: #888; }
+        body { background: var(--bg); color: var(--text); font-family: sans-serif; margin: 0; padding: 20px; }
+        
+        /* الهيدر */
+        header { display: flex; align-items: center; margin-bottom: 30px; }
+        header i { font-size: 20px; cursor: pointer; margin-left: 15px; }
+
+        /* نموذج السحب */
+        .withdraw-card { background: var(--card); padding: 20px; border-radius: 20px; border: 1px solid #222; }
+        .input-label { color: var(--gray); font-size: 13px; margin-bottom: 10px; display: block; }
+        
+        .input-box {
+            background: #1c1c1e; border: 1px solid #333; border-radius: 12px;
+            padding: 15px; display: flex; align-items: center; margin-bottom: 20px;
+        }
+        .input-box input {
+            background: transparent; border: none; color: #fff; width: 100%;
+            font-size: 16px; outline: none; text-align: left;
+        }
+
+        .balance-info { font-size: 12px; color: var(--gray); margin-bottom: 30px; }
+        .balance-info span { color: var(--main-blue); font-weight: bold; }
+
+        .btn-withdraw {
+            background: var(--main-blue); color: #fff; border: none; width: 100%;
+            padding: 16px; border-radius: 12px; font-weight: bold; font-size: 16px;
+            cursor: pointer; transition: 0.3s;
+        }
+
+        /* نافذة الملاحظة المنبثقة (Modal) */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); display: none; justify-content: center;
+            align-items: center; z-index: 1000; backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background: var(--card); width: 85%; max-width: 350px; padding: 30px;
+            border-radius: 25px; text-align: center; border: 1px solid #333;
+        }
+        .modal-icon { font-size: 50px; color: #ffcc00; margin-bottom: 20px; }
+        .btn-go-deposit {
+            background: var(--main-blue); color: #fff; border: none; width: 100%;
+            padding: 12px; border-radius: 10px; margin-top: 20px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <i class="fas fa-chevron-right" onclick="location.href='dashboard.html'"></i>
+        <span style="font-size: 18px; font-weight: bold;">سحب USDT</span>
+    </header>
+
+    <div class="withdraw-card">
+        <span class="input-label">عنوان المحفظة (TRC20)</span>
+        <div class="input-box">
+            <input type="text" placeholder="أدخل عنوان المحفظة هنا">
+        </div>
+
+        <span class="input-label">مبلغ السحب</span>
+        <div class="input-box">
+            <input type="number" placeholder="أدخل المبلغ">
+            <span style="color: var(--main-blue); font-weight: bold; font-size: 12px;">الكل</span>
+        </div>
+
+        <div class="balance-info">الرصيد القابل للسحب: <span>28.00 USDT</span></div>
+
+        <button class="btn-withdraw" onclick="showNotice()">تأكيد السحب</button>
+    </div>
+
+    <div id="noticeModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-icon"><i class="fas fa-exclamation-triangle"></i></div>
+            <h3 style="margin: 0 0 10px 0;">عملية غير مكتملة</h3>
+            <p style="font-size: 14px; color: #ccc; line-height: 1.6;">لإجراء أول عملية سحب وتأمين حسابك، يرجى إتمام عملية **إيداع التفعيل** أولاً لفتح قنوات السحب الخارجية.</p>
+            <button class="btn-go-deposit" onclick="location.href='recharge_details.html'">انتقل للإيداع الآن</button>
+            <p style="font-size: 11px; color: var(--gray); margin-top: 15px; cursor: pointer;" onclick="closeNotice()">إغلاق</p>
+        </div>
+    </div>
+
+    <script>
+        function showNotice() {
+            document.getElementById('noticeModal').style.display = 'flex';
+        }
+        function closeNotice() {
+            document.getElementById('noticeModal').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>

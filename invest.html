@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطط الاستثمار | YoBit</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --main-blue: #0052FF; --bg: #000; --card: #141414; --text: #fff; --gray: #888; }
+        body { background: var(--bg); color: var(--text); font-family: sans-serif; margin: 0; padding-bottom: 80px; }
+        .container { max-width: 420px; margin: 0 auto; padding: 20px; }
+        
+        .plan-card { 
+            background: var(--card); border: 1px solid #222; border-radius: 20px; 
+            padding: 20px; margin-bottom: 20px; position: relative; overflow: hidden;
+        }
+        .plan-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .vip-tag { background: var(--main-blue); padding: 5px 15px; border-radius: 10px; font-weight: bold; font-size: 14px; }
+        
+        .plan-info { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        .info-box span { display: block; font-size: 12px; color: var(--gray); margin-bottom: 5px; }
+        .info-box strong { font-size: 16px; color: #fff; }
+
+        .invest-btn { 
+            width: 100%; padding: 15px; background: linear-gradient(90deg, #0052FF, #00A2FF); 
+            color: #fff; border: none; border-radius: 12px; font-weight: bold; cursor: pointer;
+        }
+
+        nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); display: flex; justify-content: space-around; padding: 12px; border-top: 1px solid #222; max-width: 450px; margin: auto; }
+        .nav-link { color: var(--gray); text-decoration: none; font-size: 10px; text-align: center; flex: 1; }
+        .nav-link.active { color: var(--main-blue); }
+        .nav-link i { display: block; font-size: 20px; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 style="margin-bottom: 25px;">خطط الاستثمار المتاحة</h2>
+
+        <div class="plan-card">
+            <div class="plan-header">
+                <span class="vip-tag">VIP 1</span>
+                <span style="color: #4cd137;"><i class="fas fa-check-circle"></i> متاح</span>
+            </div>
+            <div class="plan-info">
+                <div class="info-box"><span>الإيداع المطلوب</span><strong>20.00 USDT</strong></div>
+                <div class="info-box"><span>الربح اليومي</span><strong>2.00 USDT</strong></div>
+                <div class="info-box"><span>الربح الإجمالي</span><strong>60.00 USDT</strong></div>
+                <div class="info-box"><span>الفترة</span><strong>30 يوم</strong></div>
+            </div>
+            <button class="invest-btn">فتح الخطة الآن</button>
+        </div>
+
+        <div class="plan-card" style="opacity: 0.7;">
+            <div class="plan-header">
+                <span class="vip-tag" style="background: #444;">VIP 2</span>
+                <span style="color: var(--gray);"><i class="fas fa-lock"></i> مقفل</span>
+            </div>
+            <div class="plan-info">
+                <div class="info-box"><span>الإيداع المطلوب</span><strong>100.00 USDT</strong></div>
+                <div class="info-box"><span>الربح اليومي</span><strong>12.00 USDT</strong></div>
+                <div class="info-box"><span>الربح الإجمالي</span><strong>360.00 USDT</strong></div>
+                <div class="info-box"><span>الفترة</span><strong>30 يوم</strong></div>
+            </div>
+            <button class="invest-btn" style="background: #333; cursor: not-allowed;">ترقية الحساب أولاً</button>
+        </div>
+    </div>
+
+    <nav>
+        <a href="dashboard.html" class="nav-link"><i class="fas fa-home"></i>الرئيسية</a>
+        <a href="invest.html" class="nav-link active"><i class="fas fa-bolt"></i>المستثمر</a>
+        <a href="profile.html" class="nav-link"><i class="fas fa-user-circle"></i>أنا</a>
+    </nav>
+</body>
+</html>

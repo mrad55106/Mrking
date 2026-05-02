@@ -1,0 +1,12 @@
+2026-04-18 17:56:02.349 [info] 
+
+
+
+
+2026-04-18 17:56:02.369 [info] Extension host agent started.
+2026-04-18 17:58:22.481 [info] [127.0.0.1][05422b19][ExtensionHostConnection] New connection established.
+2026-04-18 17:58:22.507 [info] [127.0.0.1][2f291065][ManagementConnection] New connection established.
+2026-04-18 17:58:23.960 [info] [127.0.0.1][05422b19][ExtensionHostConnection] <1439> Launched Extension Host Process.
+2026-04-18 17:58:24.760 [info] [127.0.0.1][05422b19][ExtensionHostConnection] <1439> [reconnection-grace-time] Extension host: read VSCODE_RECONNECTION_GRACE_TIME=10800000ms (10800s)
+
+2026-04-18 17:59:43.740 [info] [127.0.0.1][2f291065][ManagementConnection] The client has disconnected gracefully, so the connection will be disposed.

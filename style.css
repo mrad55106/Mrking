@@ -1,0 +1,172 @@
+/* =========================================================
+   YoBit Global FinTech Identity - Premium Dark Theme
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg-global: #050505;        /* أسود عميق جداً للخلفية */
+    --bg-card: #121212;          /* أسود أفتح قليلاً للكروت */
+    --accent-blue: #007bff;      /* أزرق كهربائي عالمي للعمليات */
+    --accent-gold: #c6a059;      /* ذهبي ملكي خافت للـ VIP */
+    --text-primary: #ffffff;
+    --text-secondary: #aaaaaa;
+    --border-color: #2a2a2a;
+    --success-green: #00e676;
+}
+
+body {
+    background-color: var(--bg-global);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif; /* خط عالمي احترافي */
+    margin: 0;
+    direction: rtl;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 480px; /* عرض احترافي للهواتف الذكية */
+    margin: auto;
+    padding: 25px;
+    min-height: 100vh;
+}
+
+/* --- تنسيق الهيدر --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 30px;
+}
+
+.logo-text {
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #fff 0%, #aaa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* --- تنسيق الكروت الاحترافية --- */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px; /* حواف ناعمة جداً */
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 40px rgba(0,123,255,0.1);
+}
+
+/* --- تنسيق الأزرار العالمية --- */
+.btn-global {
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    text-align: center;
+    display: inline-block;
+    box-sizing: border-box;
+}
+
+.btn-primary-global {
+    background-color: var(--accent-blue);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+}
+
+.btn-primary-global:hover {
+    background-color: #0069d9;
+    box-shadow: 0 6px 20px rgba(0,123,255,0.4);
+}
+
+.btn-secondary-global {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+.btn-secondary-global:hover {
+    background-color: rgba(255,255,255,0.05);
+    color: white;
+    border-color: #444;
+}
+
+/* --- تنسيق حقول الإدخال --- */
+.input-group-global {
+    margin-bottom: 20px;
+}
+
+.input-group-global label {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.input-group-global input {
+    width: 100%;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: white;
+    padding: 14px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s ease;
+    box-sizing: border-box;
+}
+
+.input-group-global input:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+}
+
+/* --- شريط التنقل السفلي الاحترافي --- */
+.nav-bottom-global {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(10, 10, 10, 0.95); /* تأثير زجاجي خفيف */
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0;
+    z-index: 1000;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+}
+
+.nav-item-global {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    flex: 1;
+}
+
+.nav-item-global.active {
+    color: var(--accent-blue);
+}
+
+.nav-item-global i {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 4px;
+}
