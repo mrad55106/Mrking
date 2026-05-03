@@ -1,3 +1,14 @@
 final_clean_passwords.txt
 final_clean_passwords.txt
 .cache/
+.config/
+.local/
+.npm/
+.cache/
+.docker/
+.gemini/
+.rustup/
+.ssh/
+.vscode/
+.murad_backups/
+.codeoss/

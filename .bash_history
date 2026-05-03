@@ -506,3 +506,23 @@ git push -u origin main
 rm -rf .git
 git init
 echo "final_clean_passwords.txt" >> .gitignore && echo ".cache/" >> .gitignore
+git add .
+git commit -m "رفع ملفات الموقع فقط"
+git branch -M main
+git remote add origin https://github.com/mrad55106/Mrking.git
+git push -u origin main --force
+git branch -M main
+git remote add origin https://github.com/mrad55106/Mrking.git
+git push -u origin main --force
+git rm -r --cached .config .local .npm .cache .docker .gemini .rustup .ssh .vscode .murad_backups .codeoss 2>/dev/null
+echo ".config/
+.local/
+.npm/
+.cache/
+.docker/
+.gemini/
+.rustup/
+.ssh/
+.vscode/
+.murad_backups/
+.codeoss/" >> .gitignore
