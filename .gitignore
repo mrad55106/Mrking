@@ -1,6 +1,8 @@
-final_clean_passwords.txt
-final_clean_passwords.txt
-.cache/
+*.py
+*.txt
+*.pcap
+*.jpg
+*.png
 .config/
 .local/
 .npm/

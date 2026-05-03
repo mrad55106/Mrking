@@ -526,3 +526,10 @@ echo ".config/
 .vscode/
 .murad_backups/
 .codeoss/" >> .gitignore
+git add .
+git commit -m "تنظيف المستودع وترك ملفات الموقع فقط"
+git push origin main
+git rm -r --cached .config .local .npm .cache .docker .gemini .rustup .ssh .vscode .murad_backups .codeoss 2>/dev/null
+ls
+git rm -r --cached .config .local .npm .cache .docker .gemini .rustup .ssh .vscode .murad_backups .codeoss 2>/dev/null
+echo -e "*.py\n*.txt\n*.pcap\n*.jpg\n*.png\n.config/\n.local/\n.npm/\n.cache/\n.docker/\n.gemini/\n.rustup/\n.ssh/\n.vscode/\n.murad_backups/\n.codeoss/" > .gitignore
